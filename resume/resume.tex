@@ -85,6 +85,7 @@ them. My team owns the API catalog, its analytics, and search.\par}
   \item Built search for the internal API catalog, combining keyword (BM25) and semantic search
         behind a per-query router. Relevance rose \textbf{\textasciitilde40\%} over keyword
         search alone.
+  \item Fixed a production outage when OpenSearch ran out of disk, with \textbf{no data loss}.
   \item Built and demoed a gRPC and Redis pub/sub proof of concept for the REST-only global
         rate limiting service, with an estimated \textbf{60\%} lower p99 latency and
         \textbf{2x the throughput}. It was later adopted in production.

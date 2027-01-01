@@ -43,6 +43,7 @@ export const work = {
       points: [
         "Scaled the analytics pipeline from 15K events in 6 hours to **300K in under 90 minutes, about 80x the throughput**, by batching changes and rebuilding each API’s full record at most once a minute instead of on every change. That also cut OpenSearch storage by **45%**.",
         "Built search for the internal API catalog, combining keyword (BM25) and semantic search behind a per-query router. Relevance rose **~40%** over keyword search alone.",
+        "Fixed a production outage when OpenSearch ran out of disk, with **no data loss**.",
         "Built and demoed a gRPC and Redis pub/sub proof of concept for the REST-only global rate limiting service, with an estimated **60%** lower p99 latency and **2x the throughput**. It was later adopted in production.",
         "Maintain EKS infrastructure for my team’s services: preparing them for cluster upgrades, and tuning CPU and memory limits to fix failing pods.",
       ],
