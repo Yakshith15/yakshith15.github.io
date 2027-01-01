@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { JetBrains_Mono, Newsreader } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { getAllPosts } from "@/lib/posts";
@@ -17,6 +17,12 @@ const newsreader = Newsreader({
   // next/font has no fallback metrics for Newsreader; use Georgia as-is.
   fallback: ["Georgia", "Times New Roman", "serif"],
   adjustFontFallback: false,
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -64,7 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const hasWriting = getAllPosts().length > 0;
 
   return (
-    <html lang="en" className={`${newsreader.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      className={`${newsreader.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      data-theme={siteConfig.theme.defaultTheme}
+      suppressHydrationWarning
+    >
       <head>
         <Script
           id="theme-init"
@@ -76,9 +87,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           posthog.init('phc_BA7JbimEExlzFzOBD8CxPM7L60JMhacMCxd9f3WPRMN',{api_host:'https://us.i.posthog.com',defaults:'2025-05-24',person_profiles:'identified_only'})`}
         </Script>
       </head>
-      <body>
+      <body id="top">
+        <SiteHeader hasWriting={hasWriting} resumeHref={resumeHref()} />
         <div className="page">
-          <SiteHeader hasWriting={hasWriting} resumeHref={resumeHref()} />
           <main>{children}</main>
           <SiteFooter />
         </div>

@@ -4,13 +4,13 @@
 export const siteConfig = {
   title: "Yakshith Daggupati",
   description:
-    "Software engineer in Hyderabad, working on API platform infrastructure. I build storage and distributed systems from scratch to learn how they hold together.",
+    "Software engineer at JPMorgan Chase in Hyderabad, working on search, analytics, and infrastructure for an internal API platform.",
   baseUrl: "https://yakshith15.github.io",
   author: "Yakshith Daggupati",
   location: "Hyderabad, India",
   theme: {
     toggleEnabled: true,
-    defaultTheme: "light" as "light" | "dark",
+    defaultTheme: "dark" as "light" | "dark",
   },
 };
 
@@ -62,7 +62,9 @@ export type Project = {
   id: string;
   name: string;
   status: string;
-  language: string;
+  tagline: string;
+  proof: string;
+  tags: string[];
   summary: string;
   description: string;
   highlights: string[];
@@ -77,7 +79,9 @@ export const projects: Project[] = [
     id: "moverr",
     name: "Moverr",
     status: "2026",
-    language: "Go",
+    tagline: "Ride-hailing location service",
+    proof: "1.58 ms median lookups, 10x faster than PostGIS",
+    tags: ["Go", "WebSocket", "PostGIS", "Redis"],
     summary:
       "A ride-hailing location service in Go: it takes driver GPS pings over WebSocket, stores them in Postgres, and answers nearby-driver queries from a Redis geo index.",
     description:
@@ -94,7 +98,9 @@ export const projects: Project[] = [
     id: "gfs",
     name: "Google File System",
     status: "In progress",
-    language: "Go",
+    tagline: "Distributed file system",
+    proof: "Reads keep working when a chunkserver dies",
+    tags: ["Go", "gRPC", "Docker Compose"],
     summary:
       "A from-scratch build of the Google File System paper: a master, chunkservers, and a client that stores files as replicated chunks. Reads and writes work end to end; leases and recovery come next.",
     description:
@@ -112,7 +118,9 @@ export const projects: Project[] = [
     id: "homelab",
     name: "Homelab",
     status: "2026",
-    language: "Kubernetes",
+    tagline: "My own Kubernetes cluster",
+    proof: "Every deploy is a Git commit",
+    tags: ["k3s", "Argo CD", "Tailscale"],
     summary:
       "A k3s cluster on a laptop that runs the apps I write. Argo CD deploys everything from Git, and only my own devices can reach it, over Tailscale.",
     description:
@@ -132,25 +140,25 @@ export const education = {
   grade: "9.4 CGPA",
 };
 
-export const certifications = [
-  "Certified Kubernetes Application Developer (CKAD)",
-  "AWS Certified Developer – Associate",
-  "AWS Certified Cloud Practitioner",
+// Each links to its public badge.
+export const certifications: { name: string; url: string }[] = [
+  {
+    name: "Certified Kubernetes Application Developer (CKAD)",
+    url: "https://www.credly.com/badges/8e380278-c686-401f-bf12-4c769f69e685",
+  },
+  {
+    name: "AWS Certified Developer – Associate",
+    url: "https://www.credly.com/badges/06b690e9-80a6-4428-a4e2-0f4abd15b596",
+  },
+  {
+    name: "AWS Certified Cloud Practitioner",
+    url: "https://www.credly.com/badges/77ca906c-9b03-4570-b386-3dbb319b572e",
+  },
 ];
 
-export const stack = {
-  languages: ["Go", "Java", "Python", "JavaScript", "TypeScript", "C++"],
-  tools: [
-    "AWS",
-    "Kubernetes",
-    "Docker",
-    "gRPC",
-    "OpenSearch",
-    "OPA",
-    "Spring Boot",
-    "React",
-    "PostgreSQL",
-    "Redis",
-    "Splunk",
-  ],
-};
+export const stack: { name: string; items: string[] }[] = [
+  { name: "Languages", items: ["Go", "Java", "Python", "TypeScript", "JavaScript", "C++"] },
+  { name: "Backend", items: ["Spring Boot", "gRPC", "PostgreSQL", "Redis", "OpenSearch"] },
+  { name: "Infrastructure", items: ["AWS", "Kubernetes", "Docker", "OPA", "Splunk"] },
+  { name: "Frontend", items: ["React"] },
+];

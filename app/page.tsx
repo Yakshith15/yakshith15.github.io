@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import Section from "@/components/Section";
+import ProjectFigure from "@/components/figures/ProjectFigure";
+import CopyEmail from "@/components/ui/CopyEmail";
+import Words from "@/components/ui/Words";
 import {
   certifications,
   education,
@@ -14,11 +17,15 @@ import {
 import { formatDate, getAllPosts } from "@/lib/posts";
 import { resumeHref } from "@/lib/resume";
 
+const address = links.email.replace("mailto:", "");
+
 // Renders **marked** spans in a work point as <strong>.
 function Emphasis({ text }: { text: string }) {
   return (
     <>
-      {text.split("**").map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}
+      {text.split("**").map((part, i) =>
+        i % 2 === 1 ? <strong key={i}>{part}</strong> : <Words key={i} text={part} />,
+      )}
     </>
   );
 }
@@ -28,77 +35,90 @@ export default function Home() {
 
   return (
     <>
-      <section className="intro" aria-label="Introduction">
+      <section className="hero" aria-label="Introduction">
+        <p className="meta hero-role">Software engineer · {siteConfig.location}</p>
+        <h1 className="hero-name">{siteConfig.author}</h1>
         <Image
           src="/images/profile.jpg"
           alt={siteConfig.author}
-          width={256}
-          height={256}
+          width={512}
+          height={512}
           className="portrait"
           draggable={false}
           priority
         />
-        <div className="intro-text">
-          <p className="lede">{intro}</p>
-          <p className="meta intro-links">
-            <a href={links.email}>Email</a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-            <a href={resumeHref()} target="_blank" rel="noopener noreferrer">
-              Résumé (PDF)
-            </a>
-          </p>
+        <p className="lede">{intro}</p>
+        <div className="actions">
+          <a className="button button-main" href={resumeHref()} target="_blank" rel="noopener noreferrer">
+            Résumé
+          </a>
+          <a className="button" href={links.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="button" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className="button" href={links.email}>
+            Email
+          </a>
         </div>
       </section>
 
-      <Section id="work" title="Work">
-        <p className="employer">
+      <Section
+        id="work"
+        title="Work"
+        aside={
           <a href={work.url} target="_blank" rel="noopener noreferrer">
             {work.employer}
           </a>
-        </p>
-        {work.roles.map((role) => (
-          <div key={role.title} className="role">
-            <h3 className="role-head line">
-              <span>{role.title}</span>
-              <span className="meta">{role.dates}</span>
-            </h3>
-            <ul className="work-list">
-              {role.points.map((point) => (
-                <li key={point}>
-                  <Emphasis text={point} />
-                </li>
-              ))}
-            </ul>
-          </div>
+        }
+      >
+        <div>
+          {work.roles.map((role) => (
+            <div key={role.title} className="role">
+              <h3 className="role-head line">
+                <span>{role.title}</span>
+                <span className="meta">{role.dates}</span>
+              </h3>
+              <ul className="work-list">
+                {role.points.map((point) => (
+                  <li key={point}>
+                    <Emphasis text={point} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="projects" title="Projects" aside={<Link href="/projects/">How each one works</Link>}>
+        {projects.map((project) => (
+          <article key={project.id} className="plate">
+            <div>
+              <h3 className="plate-name">
+                <Link href={`/projects/#${project.id}`}>{project.name}</Link>
+              </h3>
+              <p className="meta">
+                {project.tagline} · {project.status}
+              </p>
+              <p className="plate-summary">
+                <Words text={project.summary} />
+              </p>
+              <p className="proof">{project.proof}</p>
+              <ul className="tags" aria-label="Built with">
+                {project.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </div>
+            <ProjectFigure id={project.id} />
+          </article>
         ))}
       </Section>
 
-      <Section id="projects" title="Projects">
-        <div className="entries">
-          {projects.map((project) => (
-            <article key={project.id}>
-              <h3 className="entry-head line">
-                <Link href={`/projects/#${project.id}`}>{project.name}</Link>
-                <span className="meta">
-                  {project.language} · {project.status}
-                </span>
-              </h3>
-              <p className="entry-body">{project.summary}</p>
-            </article>
-          ))}
-        </div>
-        <p className="more meta">
-          <Link href="/projects/">How each one works →</Link>
-        </p>
-      </Section>
-
       {posts.length > 0 && (
-        <Section id="writing" title="Writing">
+        <Section id="writing" title="Writing" aside={<Link href="/writing/">All writing</Link>}>
           <div className="entries">
             {posts.map((post) => (
               <article key={post.slug}>
@@ -115,6 +135,23 @@ export default function Home() {
         </Section>
       )}
 
+      <Section id="stack" title="Stack">
+        <dl className="stack">
+          {stack.map((group) => (
+            <div key={group.name}>
+              <dt className="label">{group.name}</dt>
+              <dd>
+                <ul className="tags">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
       <Section id="background" title="Background">
         <dl className="facts">
           <div>
@@ -123,7 +160,9 @@ export default function Home() {
               {education.degree}
               <br />
               <span className="muted">
-                {education.institution}, {education.dates}, {education.grade}
+                {education.institution}
+                <br />
+                {education.dates}, {education.grade}
               </span>
             </dd>
           </div>
@@ -132,20 +171,31 @@ export default function Home() {
             <dd>
               <ul className="plain-list">
                 {certifications.map((cert) => (
-                  <li key={cert}>{cert}</li>
+                  <li key={cert.name}>
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                      {cert.name}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </dd>
           </div>
-          <div>
-            <dt className="label">Languages</dt>
-            <dd>{stack.languages.join(", ")}</dd>
-          </div>
-          <div>
-            <dt className="label">Tools</dt>
-            <dd>{stack.tools.join(", ")}</dd>
-          </div>
         </dl>
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <p className="contact-address">
+          <a href={links.email}>{address}</a>
+        </p>
+        <div className="actions">
+          <CopyEmail address={address} />
+          <a className="button" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className="button" href={links.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
       </Section>
     </>
   );

@@ -4,18 +4,17 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <p className="colophon">
-        Reach me by <a href={links.email}>email</a>, or on{" "}
+        © {new Date().getFullYear()} {siteConfig.author}
+      </p>
+      <p className="colophon site-footer-links">
+        <a href={links.email}>Email</a>
         <a href={links.github} target="_blank" rel="noopener noreferrer">
           GitHub
-        </a>{" "}
-        and{" "}
+        </a>
         <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
-        .
-      </p>
-      <p className="colophon">
-        © {new Date().getFullYear()} {siteConfig.author}
+        <a href="#top">Back to top</a>
       </p>
     </footer>
   );
