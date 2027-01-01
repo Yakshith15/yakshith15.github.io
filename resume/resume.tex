@@ -28,7 +28,7 @@
 \titleformat{\section}
   {\normalsize\bfseries\scshape}
   {}{0em}{}[\vspace{-0.6em}\rule{\textwidth}{0.6pt}]
-\titlespacing{\section}{0pt}{1.0em}{0.5em}
+\titlespacing{\section}{0pt}{0.8em}{0.45em}
 
 % --- Bullets -------------------------------------------------
 \setlist[itemize]{
@@ -67,33 +67,33 @@
 \section{Experience}
 
 \org{JPMorgan Chase}{Hyderabad, India}
-{\small\itshape API Marketplace Platform: teams publish \textasciitilde4,000 APIs as
-\textasciitilde40,000 Envoy-fronted proxies, and other teams subscribe under quota
-(\textasciitilde100,000 subscriptions). My team owns the system of record for every API,
-its analytics, and search.\par}
+{\small\itshape Internal API marketplace: teams publish APIs, and other teams subscribe to
+them. My team owns the API catalog, its analytics, and search.\par}
 \vspace{0.35em}
 
 \role{Software Engineer I}{Jul 2025 -- Present}
 \begin{itemize}
-  \item Built catalog search across \textasciitilde4,000 production APIs, combining lexical
-        (BM25) and semantic vector retrieval behind a per-query router. Relevance rose
-        \textasciitilde40\% over the lexical-only baseline.
-  \item Scaled the analytics pipeline that keeps each API's latest state in OpenSearch, enriched
-        with its versions, proxies, and subscriptions: from 15K events in 6 hours to
-        \textbf{300K in under 90 minutes, about 80x the throughput}. No longer saving the full
-        API record on every change also cut index storage by 45\%.
-  \item Integrated gRPC into the global rate limiting service that enforces per-subscription
-        quotas, replacing its REST interface: p99 latency down \textasciitilde60\%,
-        throughput roughly doubled.
+  \item Scaled the analytics pipeline from 15K events in 6 hours to \textbf{300K in under 90
+        minutes, about 80x the throughput}, by batching changes and rebuilding each API's full
+        record at most once a minute instead of on every change. That also cut OpenSearch
+        storage by \textbf{45\%}.
+  \item Built search for the internal API catalog, combining keyword (BM25) and semantic search
+        behind a per-query router. Relevance rose \textbf{\textasciitilde40\%} over keyword
+        search alone.
+  \item Built and demoed a gRPC and Redis pub/sub proof of concept for the REST-only global
+        rate limiting service, with an estimated \textbf{60\%} lower p99 latency and
+        \textbf{2x the throughput}. It was later adopted in production.
+  \item Maintain EKS infrastructure for my team's services: preparing them for cluster
+        upgrades, and tuning CPU and memory limits to fix failing pods.
 \end{itemize}
 
 \vspace{0.4em}
 \role{Software Engineer Intern}{Jan 2025 -- Jul 2025}
 \begin{itemize}
-  \item Migrated critical secrets from Kubernetes Secrets, which are only base64-encoded, to
-        AWS Secrets Manager for encryption at rest, IAM-scoped access, and audit logging.
-  \item Built frontend features for the marketplace portal, the surface teams use to publish
-        APIs and manage subscriptions.
+  \item Moved service secrets to AWS Secrets Manager, with encryption at rest, IAM-scoped
+        access, and audit logging.
+  \item Built the audit history page in React for the portal where teams publish and subscribe
+        to APIs, showing every change made to an API.
   % TODO: third internship bullet, pending from Yakshith
 \end{itemize}
 
@@ -107,21 +107,28 @@ its analytics, and search.\par}
         TTL keys and a background sweeper evict stale drivers.
   \item Load-tested it with a Go fleet simulator: 2,000 drivers, 80,000 pings in two
         minutes, zero errors, p99 insert latency 13.7\,ms after sizing the connection pool
-        with Little's Law. In a local benchmark, nearby-driver lookups from Redis ran at p99
-        3.4\,ms against 103.5\,ms for the same query on PostGIS.
+        with Little's Law. In a local benchmark, nearby-driver lookups from Redis took a
+        median of 1.58\,ms, against 16.08\,ms for the same query on PostGIS: about 10x faster.
 \end{itemize}
 
 \vspace{0.4em}
 \role{Google File System, built from scratch
-  \textnormal{(\href{https://github.com/Yakshith15/GFS}{github.com/Yakshith15/GFS})}}{Go, in progress}
+  \textnormal{(\href{https://github.com/Yakshith15/GFS}{github.com/Yakshith15/GFS})}}{Go, gRPC, in progress}
 \begin{itemize}
-  \item Reimplementing the GFS paper end to end: a master coordinating chunk metadata and
-        leases, chunkservers storing 64\,MB chunks, and a client library handling lookup and
-        streaming reads and writes.
-  \item Exercises recovery paths through simulated chunkserver crashes, and uses
-        lease-based primary writes to hold the paper's consistency guarantees.
-  \item Next: replacing the single master with a Raft-replicated master group, so the
-        cluster keeps serving through a master failure.
+  \item Built a master, chunkservers, and a client from the GFS paper: files are split into
+        64\,MB chunks, each chunk is written to three chunkservers, and clients read and write
+        chunks directly over gRPC.
+  \item The master marks a chunkserver dead after three missed heartbeats and stops sending
+        reads to it; reads fail over to another replica when a chunkserver is down.
+\end{itemize}
+
+\vspace{0.4em}
+\role{Homelab: my own Kubernetes cluster}{k3s, Argo CD, Tailscale}
+\begin{itemize}
+  \item Run a single-node k3s cluster on an Ubuntu laptop for the apps I write; Argo CD deploys
+        everything from Git.
+  \item New images roll out on their own: Argo CD Image Updater commits each new digest to Git,
+        and Argo CD deploys it.
 \end{itemize}
 
 % ------------------------ EDUCATION -------------------------
@@ -134,14 +141,14 @@ B.E., Computer Science Engineering (AI \& ML) \textbullet{} 9.4 / 10 CGPA
 \section{Technical Skills}
 
 \textbf{Languages:} Go, Java, Python, TypeScript, JavaScript, C++\\[0.2em]
-\textbf{Infrastructure:} AWS, Docker, Kubernetes, gRPC, CI/CD\\[0.2em]
-\textbf{Data:} PostgreSQL, Redis, ETL pipelines, vector and lexical search\\[0.2em]
-\textbf{Focus:} Distributed systems, backend services, system design
+\textbf{Frameworks:} Spring Boot, React, gRPC\\[0.2em]
+\textbf{Infrastructure:} AWS (EKS, Secrets Manager), Kubernetes, Docker, CI/CD, Splunk\\[0.2em]
+\textbf{Data:} PostgreSQL, Redis, OpenSearch, ETL pipelines, vector and lexical search
 
 % ---------------------- CERTIFICATIONS ----------------------
 \section{Certifications}
 
-Certified Kubernetes Application Developer (CKAD) \textbullet{} AWS Certified Developer --
-Associate \textbullet{} AWS Certified Cloud Practitioner
+Certified Kubernetes Application Developer (CKAD) \textbullet{} AWS Certified: Developer --
+Associate, Cloud Practitioner
 
 \end{document}
