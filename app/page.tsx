@@ -10,6 +10,7 @@ import {
   intro,
   links,
   projects,
+  publication,
   siteConfig,
   stack,
   work,
@@ -178,6 +179,16 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+            </dd>
+          </div>
+          <div>
+            <dt className="label">Publication</dt>
+            <dd>
+              <a href={publication.url} target="_blank" rel="noopener noreferrer">
+                {publication.title}
+              </a>
+              <br />
+              <span className="muted">{publication.details}</span>
             </dd>
           </div>
         </dl>

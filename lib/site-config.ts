@@ -141,6 +141,12 @@ export const education = {
   grade: "9.4 CGPA",
 };
 
+export const publication = {
+  title: "Automated Image Captioning with Multilingual Translation and Speech Synthesis",
+  details: "Co-author, Springer, 2026",
+  url: "https://link.springer.com/chapter/10.1007/978-3-032-33535-7_4",
+};
+
 // Each links to its public badge.
 export const certifications: { name: string; url: string }[] = [
   {
