@@ -21,16 +21,17 @@
 }
 
 /* Large screens: scale the whole page up rather than stretching the
-   column, so lines stay a comfortable length and the margins shrink. */
+   column, so lines stay a comfortable length and the margins shrink.
+   Percentages, so a larger font set in the browser still counts. */
 @media (min-width: 1200px) {
   html {
-    font-size: 17px;
+    font-size: 106.25%;
   }
 }
 
 @media (min-width: 1440px) {
   html {
-    font-size: 18px;
+    font-size: 112.5%;
   }
 }
 
@@ -112,13 +113,17 @@ p {
   text-wrap: pretty;
 }
 
+li {
+  text-wrap: pretty;
+}
+
 /* Small mono type: dates, status, nav, labels. */
 .site-nav,
 .meta,
 .label,
 .colophon {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
@@ -174,7 +179,6 @@ main {
   display: flex;
   align-items: baseline;
   gap: 1.25rem;
-  font-size: 0.8125rem;
 }
 
 .site-nav a {
@@ -227,7 +231,7 @@ main {
   align-items: center;
   gap: 1rem;
   margin-bottom: 1.5rem;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-style: italic;
 }
 
@@ -282,7 +286,7 @@ main {
 }
 
 .lede {
-  font-size: 1.4375rem;
+  font-size: 1.5rem;
   line-height: 1.4;
   letter-spacing: -0.005em;
 }
@@ -299,7 +303,7 @@ main {
 }
 
 .employer {
-  font-size: 1.375rem;
+  font-size: 1.25rem;
 }
 
 .employer a {
@@ -319,7 +323,7 @@ main {
 }
 
 .role-head {
-  font-size: 1.125rem;
+  font-size: 1em;
 }
 
 .work-list {
@@ -449,7 +453,6 @@ main {
   margin-top: 1.25rem;
   display: flex;
   gap: 1.25rem;
-  font-size: 0.8125rem;
 }
 
 .article-head {
@@ -734,7 +737,7 @@ main {
   }
 
   .lede {
-    font-size: 1.3125rem;
+    font-size: 1.25rem;
   }
 
   .section,
