@@ -4,7 +4,7 @@
 export const siteConfig = {
   title: "Yakshith Daggupati",
   description:
-    "Software engineer in Hyderabad, working on API platform infrastructure. Notes on storage, consistency, and the failure cases nobody plans for.",
+    "Software engineer in Hyderabad, working on API platform infrastructure. I build storage and distributed systems from scratch to learn how they hold together.",
   baseUrl: "https://yakshith15.github.io",
   author: "Yakshith Daggupati",
   location: "Hyderabad, India",
@@ -22,7 +22,7 @@ export const links = {
 };
 
 export const intro =
-  "I care about how large systems hold together: storage, consistency, and the failure cases nobody plans for. I tend to learn things by building them from scratch and writing down what surprised me.";
+  "I’m a software engineer at JPMorgan Chase, working on search, analytics, and infrastructure for an internal API platform. Outside work, I explore distributed systems, databases, and networking by building things from scratch.";
 
 // Each point is one sentence or two. Wrap the result worth catching in
 // **double asterisks** and it renders bold. Keep the wording in step with
@@ -41,7 +41,7 @@ export const work = {
       title: "Software Engineer I",
       dates: "Jul 2025 – present",
       points: [
-        "Built catalog search across ~4,000 production APIs, combining lexical (BM25) and semantic vector retrieval behind a per-query router. Relevance rose **~40%** over the lexical-only baseline.",
+        "Built search for the API catalog, combining lexical (BM25) and semantic vector retrieval behind a per-query router. Relevance rose **~40%** over the lexical-only baseline.",
         "Scaled the analytics pipeline that keeps each API’s latest state in OpenSearch, enriched with its versions, proxies, and subscriptions: from 15K events in 6 hours to **300K in under 90 minutes, about 80x the throughput**. No longer saving the full API record on every change also cut index storage by **45%**.",
         "Integrated gRPC into the global rate limiting service that enforces per-subscription quotas, replacing its REST interface: p99 latency down **~60%**, throughput **roughly doubled**.",
       ],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
       "Moverr is the location service behind a ride-hailing app, the kind Uber or Ola runs. Drivers stream GPS pings over WebSocket or HTTP, the pings persist to Postgres with PostGIS, and a Redis geo set, kept in step by an async dual-write, answers nearby-driver queries fast enough for a matching loop. A Go fleet simulator drives it with thousands of drivers.",
     highlights: [
       "Load-tested at 2,000 simulated drivers: 80,000 pings stored in two minutes with zero errors and a p99 insert latency of 13.7 ms, after sizing the connection pool from Little's Law",
-      "Nearby-driver lookups from Redis at p99 3.4 ms, against 103.5 ms for the same query on PostGIS, in a local benchmark at that fleet size",
+      "Nearby-driver lookups from Redis at a median of 1.58 ms, against 16.08 ms for the same query on PostGIS: about 10x faster in a local benchmark at that fleet size",
       "Stale drivers evicted with TTL keys and a background sweeper, so a nearby query stays a single GEOSEARCH; the trade-off is written up as a design record",
       "Fleet simulator with pluggable sinks: stdout, file, HTTP, and WebSocket with one persistent connection per driver",
     ],
@@ -95,17 +95,32 @@ export const projects: Project[] = [
     status: "In progress",
     language: "Go",
     summary:
-      "The Google File System paper implemented end to end: master, chunkservers, and client, built from scratch to explore replication and fault tolerance.",
+      "A from-scratch build of the Google File System paper: a master, chunkservers, and a client that stores files as replicated chunks. Reads and writes work end to end; leases and recovery come next.",
     description:
-      "A hands-on reconstruction of the Google File System paper. The master coordinates chunk metadata and leases, chunkservers store 64MB chunks with configurable replication, and the client library handles chunk lookup and streaming reads/writes. Goal is to deeply understand consistency semantics, replica placement, and failure recovery.",
+      "Files are split into 64 MB chunks, and each chunk is written to three chunkservers. The master keeps the metadata: which chunks make up a file, and which servers hold them. The client asks the master where a chunk lives, then reads and writes it directly with the chunkservers over gRPC. I am building it in phases to understand consistency, replica placement, and failure recovery.",
     highlights: [
-      "Chunk-based storage with configurable replication factor",
-      "Master election and heartbeat-driven chunkserver tracking",
-      "Lease-based primary writes for consistency",
-      "Simulated chunkserver crashes to exercise recovery paths",
-      "Next: replace the single master with a Raft-replicated master group, so the cluster keeps serving through a master failure",
+      "New chunks are placed on the least-loaded live chunkservers, with a configurable replication factor",
+      "Chunkservers report the chunks they hold by heartbeat; the master marks one dead after three missed heartbeats and stops sending reads to it",
+      "Reads fail over to another replica when a chunkserver is down",
+      "A put, get, and ls command-line tool, and a Docker Compose cluster with one master and three chunkservers",
+      "Next: primary leases and write ordering, then atomic record append, a durable operation log, and re-replication",
     ],
     repo: "https://github.com/Yakshith15/GFS",
+  },
+  {
+    id: "homelab",
+    name: "Homelab",
+    status: "2026",
+    language: "Kubernetes",
+    summary:
+      "A k3s cluster on a laptop that runs the apps I write. Argo CD deploys everything from Git, and only my own devices can reach it, over Tailscale.",
+    description:
+      "A laptop running Ubuntu and a single-node k3s cluster, which hosts the small apps I write alongside Jellyfin and MinIO. Every app is an Argo CD application defined in Git, so adding one means committing a manifest. Nothing is exposed to the public internet: my devices connect over a private Tailscale network.",
+    highlights: [
+      "App-of-apps setup: one root application manages the rest, including Argo CD itself, and corrects drift from Git",
+      "New container images roll out on their own: Argo CD Image Updater commits each new digest to Git, and Argo CD deploys it",
+      "Rebuilt from WSL2 onto bare-metal Ubuntu in October 2026: Git redeployed the apps, and the steps are kept as a runbook",
+    ],
   },
 ];
 

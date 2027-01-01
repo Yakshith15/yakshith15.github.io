@@ -3,7 +3,7 @@ import { projects } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Distributed systems I have built from scratch to see how they work.",
+  description: "Distributed systems I build from scratch to see how they work, and the cluster I run at home.",
 };
 
 export default function ProjectsPage() {
@@ -12,7 +12,7 @@ export default function ProjectsPage() {
       <header className="page-head">
         <h1 className="page-title">Projects</h1>
         <p className="page-intro">
-          Distributed systems I have built from scratch to see how they work.
+          Distributed systems I build from scratch to see how they work, and the cluster I run at home.
         </p>
       </header>
 
