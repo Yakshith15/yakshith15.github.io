@@ -51,8 +51,8 @@ export const work = {
       title: "Software Engineer Intern",
       dates: "Jan 2025 – Jul 2025",
       points: [
-        "Moved service secrets to AWS Secrets Manager, with encryption at rest, IAM-scoped access, and audit logging.",
-        "Built the audit history page in React for the portal where teams publish and subscribe to APIs, showing every change made to an API.",
+        "Moved secrets for 4 services to AWS Secrets Manager, with encryption at rest, IAM-scoped access, and audit logging.",
+        "Built the audit history page in React for the portal where teams publish and subscribe to APIs. It shows every change made to an API and is used by all API consumers.",
       ],
     },
   ] as Role[],
