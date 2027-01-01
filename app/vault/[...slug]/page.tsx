@@ -70,9 +70,9 @@ export default function VaultSlugPage({ params }: Props) {
     return (
       <article>
         <header className="article-head">
-          <p className="meta">
+          <div className="meta">
             <Crumbs segments={slug} />
-          </p>
+          </div>
           <h1 className="article-title">{note.title}</h1>
           {note.description && <p className="article-dek">{note.description}</p>}
         </header>
@@ -98,9 +98,9 @@ export default function VaultSlugPage({ params }: Props) {
   return (
     <>
       <header className="page-head">
-        <p className="meta">
+        <div className="meta">
           <Crumbs segments={slug} />
-        </p>
+        </div>
         <h1 className="page-title">{node.name}</h1>
       </header>
       <VaultIndex nodes={node.children} />
