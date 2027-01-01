@@ -19,15 +19,20 @@
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Yakshith Daggupati - Resume}, pdfauthor={Yakshith Daggupati}}
+
+% Write f{}i and f{}l, as in Certif{}ied. Otherwise the two letters join into
+% one symbol and a keyword search for "Certified" can miss it.
 
 \pagestyle{empty}
 \raggedright
 \setlength{\parindent}{0pt}
 
-% --- Section headings: small caps, rule underneath -----------
+% --- Section headings: capitals, rule underneath -------------
+% Not small caps: screening software reads those as "E XPERIENCE".
 \titleformat{\section}
-  {\normalsize\bfseries\scshape}
-  {}{0em}{}[\vspace{-0.6em}\rule{\textwidth}{0.6pt}]
+  {\small\bfseries}
+  {}{0em}{\MakeUppercase}[\vspace{-0.6em}\rule{\textwidth}{0.6pt}]
 \titlespacing{\section}{0pt}{0.8em}{0.45em}
 
 % --- Bullets -------------------------------------------------
@@ -84,7 +89,7 @@ them. My team owns the API catalog, its analytics, and search.\par}
         rate limiting service, with an estimated \textbf{60\%} lower p99 latency and
         \textbf{2x the throughput}. It was later adopted in production.
   \item Maintain EKS infrastructure for my team's services: preparing them for cluster
-        upgrades, and tuning CPU and memory limits to fix failing pods.
+        upgrades, and tuning CPU and memory limits to f{}ix failing pods.
 \end{itemize}
 
 \vspace{0.4em}
@@ -105,7 +110,7 @@ them. My team owns the API catalog, its analytics, and search.\par}
   \item Built the location service: drivers stream GPS pings over WebSocket into Postgres,
         with an async dual-write to a Redis geo index that serves nearby-driver queries.
         TTL keys and a background sweeper evict stale drivers.
-  \item Load-tested it with a Go fleet simulator: 2,000 drivers, 80,000 pings in two
+  \item Load-tested it with a Go f{}leet simulator: 2,000 drivers, 80,000 pings in two
         minutes, zero errors, p99 insert latency 13.7\,ms after sizing the connection pool
         with Little's Law. In a local benchmark, nearby-driver lookups from Redis took a
         median of 1.58\,ms, against 16.08\,ms for the same query on PostGIS: about 10x faster.
@@ -115,7 +120,7 @@ them. My team owns the API catalog, its analytics, and search.\par}
 \role{Google File System, built from scratch
   \textnormal{(\href{https://github.com/Yakshith15/GFS}{github.com/Yakshith15/GFS})}}{Go, gRPC, in progress}
 \begin{itemize}
-  \item Built a master, chunkservers, and a client from the GFS paper: files are split into
+  \item Built a master, chunkservers, and a client from the GFS paper: f{}iles are split into
         64\,MB chunks, each chunk is written to three chunkservers, and clients read and write
         chunks directly over gRPC.
   \item The master marks a chunkserver dead after three missed heartbeats and stops sending
@@ -148,7 +153,8 @@ B.E., Computer Science Engineering (AI \& ML) \textbullet{} 9.4 / 10 CGPA
 % ---------------------- CERTIFICATIONS ----------------------
 \section{Certifications}
 
-Certified Kubernetes Application Developer (CKAD) \textbullet{} AWS Certified: Developer --
-Associate, Cloud Practitioner
+\href{https://www.credly.com/badges/8e380278-c686-401f-bf12-4c769f69e685}{Certif{}ied Kubernetes Application Developer (CKAD)} \textbullet{} %
+AWS Certif{}ied: \href{https://www.credly.com/badges/06b690e9-80a6-4428-a4e2-0f4abd15b596}{Developer -- Associate}, %
+\href{https://www.credly.com/badges/77ca906c-9b03-4570-b386-3dbb319b572e}{Cloud Practitioner}
 
 \end{document}
