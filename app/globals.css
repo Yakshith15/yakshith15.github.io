@@ -339,13 +339,13 @@ main {
 
 /* ---------- Hero ---------- */
 
-/* The name runs the full width; the intro and the photo sit under it. */
+/* The photo starts level with the first line and ends with the intro. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "role role"
-    "name name"
+    "role photo"
+    "name photo"
     "lede photo"
     "actions photo";
   grid-template-rows: auto auto auto 1fr;
@@ -384,9 +384,9 @@ main {
 .portrait {
   grid-area: photo;
   display: block;
-  width: 11rem;
-  height: 11rem;
-  margin-top: 1.85rem;
+  width: 14rem;
+  height: 14rem;
+  margin-top: 0.3rem;
   border-radius: 8px;
   object-fit: cover;
   user-select: none;
@@ -1246,6 +1246,15 @@ main {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 960px) {
+  .hero {
+    column-gap: 2.5rem;
+  }
+
+  .portrait {
+    width: 11rem;
+    height: 11rem;
+  }
+
   .plate {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 1.75rem;
